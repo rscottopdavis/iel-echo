@@ -1,0 +1,162 @@
+{
+ "schema": "ccg.public_corpus_manifest.public/0.1",
+ "version": "ccg-public-corpus/0.2",
+ "corpus_id": "sha256:f74adda41ed538d7",
+ "status": "approved",
+ "documents": [
+  {
+   "doc_id": "ccg:handbook",
+   "title": "Common Chord Global company handbook v0.1",
+   "categories": [
+    "Company handbook",
+    "Organizational structure",
+    "Strategic objectives",
+    "Decision ownership"
+   ],
+   "knowledge_state": "reference (fictional company description)",
+   "corpus_path": "enterprise/company_handbook.md",
+   "corpus_sha256": "26a2475a74e1fef3333d576dce7ac7e592d51345bae452c46f06fa85e7905828",
+   "bytes": 2908,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:commercial-policy",
+   "title": "Commercial policy (as deployed in live Chord)",
+   "categories": [
+    "Commercial policy",
+    "Decision ownership"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/policies/commercial_policy.json",
+   "corpus_sha256": "94c7cac8ee412ffe4290fe1adc43a02940c0c435faa7382a59b28c7842915e08",
+   "bytes": 430,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:data:services",
+   "title": "Synthetic service catalogue",
+   "categories": [
+    "Products and services"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/data/services.csv",
+   "corpus_sha256": "8dd80870c06495b1128ef24a91ae33b82c1e6d7db439c1c304b927a66d152650",
+   "bytes": 302,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:data:markets",
+   "title": "Synthetic markets",
+   "categories": [
+    "Products and services"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/data/markets.csv",
+   "corpus_sha256": "caeeeb2a1799cafdb989c55e0b158e73b3d5925b3bfb9f85b92d96314d49ec95",
+   "bytes": 214,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:data:partners",
+   "title": "Synthetic partner register",
+   "categories": [
+    "Partner information"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/data/partners.csv",
+   "corpus_sha256": "ce964c4d05c82ac789ffc4c3cf0e17166e2374f893920b4047ce4649f54798ae",
+   "bytes": 2130,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:data:rates",
+   "title": "Synthetic partner rate card",
+   "categories": [
+    "Partner information"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/data/rates.csv",
+   "corpus_sha256": "e93472773b9c483fae8f9bd97bacc135e03bbc88cca7653ff28e1668464bfaab",
+   "bytes": 10069,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:data:customers",
+   "title": "Synthetic customer examples",
+   "categories": [
+    "Customer examples"
+   ],
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "corpus_path": "enterprise/data/customers.csv",
+   "corpus_sha256": "de06ac81b7ec74fb25d329e84f5faa9e259c7db322a6a5f066181db6c352cffd",
+   "bytes": 480,
+   "transformation": "none (exact source bytes)"
+  },
+  {
+   "doc_id": "ccg:harmony-operating-model",
+   "title": "Harmony proposed operating model (extract)",
+   "categories": [
+    "Organizational structure",
+    "Decision ownership",
+    "Operating procedures",
+    "Strategic objectives"
+   ],
+   "knowledge_state": "proposed (design only; not implemented or evaluated)",
+   "corpus_path": "enterprise/operating_model/harmony_operating_model.md",
+   "corpus_sha256": "ee74e500b521b8c0267c1d7972a3416384c1977673046f3d042b75111a09b124",
+   "bytes": 2589,
+   "transformation": "edits"
+  },
+  {
+   "doc_id": "ccg:proc:quote-review",
+   "title": "Quote review guideline",
+   "categories": [
+    "Operating procedures",
+    "Decision ownership"
+   ],
+   "knowledge_state": "guideline (applies the implemented commercial-policy thresholds; changes nothing in them)",
+   "corpus_path": "enterprise/procedures/quote_review_guideline.md",
+   "corpus_sha256": "e5c5d0d4e8c18d22107df4c984e56f0bff42c31ea90a0235a6b8bed5795161e5",
+   "bytes": 520,
+   "transformation": "edits"
+  },
+  {
+   "doc_id": "ccg:proc:capacity-reconfirmation",
+   "title": "Partner capacity reconfirmation instruction (version 2)",
+   "categories": [
+    "Operating procedures",
+    "Decision ownership"
+   ],
+   "knowledge_state": "simulated change (version 2; owning role is proposed, not in place)",
+   "corpus_path": "enterprise/procedures/partner_capacity_instruction.md",
+   "corpus_sha256": "023a9a9aa699e08a48d0ae0b72eae1455813897566472b297500c589e2de9197",
+   "bytes": 666,
+   "transformation": "edits"
+  },
+  {
+   "doc_id": "ccg:proc:partner-onboarding-faq",
+   "title": "Partner onboarding FAQ",
+   "categories": [
+    "Operating procedures",
+    "Partner information"
+   ],
+   "knowledge_state": "simulated change (version 2; owning role is proposed, not in place)",
+   "corpus_path": "enterprise/procedures/partner_onboarding_faq.md",
+   "corpus_sha256": "9825c9da40de0cd8ada9ad3f186c05f9ac213551750c7c01b8428ac81d09fcc5",
+   "bytes": 430,
+   "transformation": "edits"
+  },
+  {
+   "doc_id": "ccg:proc:partner-operations-proposal",
+   "title": "Partner operations operating model — proposal",
+   "categories": [
+    "Operating procedures"
+   ],
+   "knowledge_state": "proposed (design only; not implemented or evaluated)",
+   "corpus_path": "enterprise/procedures/operating_model_proposal.md",
+   "corpus_sha256": "c2f9cd15f5bf75400fd879909678fefe380a75d83b419a7b554f27daa0d21b2a",
+   "bytes": 455,
+   "transformation": "edits"
+  }
+ ]
+}

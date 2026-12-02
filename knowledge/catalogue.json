@@ -1,0 +1,257 @@
+{
+ "snapshot_date": "ccg-public-corpus/0.2 (approved 2026-12-02)",
+ "builder": "build_echo.py",
+ "selection": "Owner-approved public corpus ccg-public-corpus/0.2 (sha256:f74adda41ed538d7) only.",
+ "documents": [
+  {
+   "doc_id": "ccg:handbook",
+   "title": "Common Chord Global company handbook v0.1",
+   "file": "enterprise/company_handbook.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/company_handbook.md",
+   "git_blob": null,
+   "sha256": "26a2475a74e1fef3333d576dce7ac7e592d51345bae452c46f06fa85e7905828",
+   "bytes": 2908,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_reference",
+   "lifecycle": "reference",
+   "knowledge_state": "reference (fictional company description)",
+   "products": [
+    "Company handbook",
+    "Organizational structure",
+    "Strategic objectives",
+    "Decision ownership"
+   ],
+   "note": "Divisions, headcount by function, markets, KPIs and targets, commercial operating model (who owns which decision), MVP scope and strategic intent. Whole file.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:commercial-policy",
+   "title": "Commercial policy (as deployed in live Chord)",
+   "file": "enterprise/policies/commercial_policy.json",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/policies/commercial_policy.json",
+   "git_blob": null,
+   "sha256": "94c7cac8ee412ffe4290fe1adc43a02940c0c435faa7382a59b28c7842915e08",
+   "bytes": 430,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Commercial policy",
+    "Decision ownership"
+   ],
+   "note": "Eligibility rules, margin thresholds and review routing. Live bytes (CRLF), so its hash equals the live app's policy version digest.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:data:services",
+   "title": "Synthetic service catalogue",
+   "file": "enterprise/data/services.csv",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/data/services.csv",
+   "git_blob": null,
+   "sha256": "8dd80870c06495b1128ef24a91ae33b82c1e6d7db439c1c304b927a66d152650",
+   "bytes": 302,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Products and services"
+   ],
+   "note": "Five synthetic recurring services. Live bytes.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:data:markets",
+   "title": "Synthetic markets",
+   "file": "enterprise/data/markets.csv",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/data/markets.csv",
+   "git_blob": null,
+   "sha256": "caeeeb2a1799cafdb989c55e0b158e73b3d5925b3bfb9f85b92d96314d49ec95",
+   "bytes": 214,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Products and services"
+   ],
+   "note": "Synthetic market list. Live bytes.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:data:partners",
+   "title": "Synthetic partner register",
+   "file": "enterprise/data/partners.csv",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/data/partners.csv",
+   "git_blob": null,
+   "sha256": "ce964c4d05c82ac789ffc4c3cf0e17166e2374f893920b4047ce4649f54798ae",
+   "bytes": 2130,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Partner information"
+   ],
+   "note": "Synthetic partners with quality, status, verification and capacity. Live bytes.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:data:rates",
+   "title": "Synthetic partner rate card",
+   "file": "enterprise/data/rates.csv",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/data/rates.csv",
+   "git_blob": null,
+   "sha256": "e93472773b9c483fae8f9bd97bacc135e03bbc88cca7653ff28e1668464bfaab",
+   "bytes": 10069,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Partner information"
+   ],
+   "note": "250 synthetic partner rates. Live bytes.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:data:customers",
+   "title": "Synthetic customer examples",
+   "file": "enterprise/data/customers.csv",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/data/customers.csv",
+   "git_blob": null,
+   "sha256": "de06ac81b7ec74fb25d329e84f5faa9e259c7db322a6a5f066181db6c352cffd",
+   "bytes": 480,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_implemented",
+   "lifecycle": "implemented",
+   "knowledge_state": "implemented (live Chord rules and data)",
+   "products": [
+    "Customer examples"
+   ],
+   "note": "Included by owner decision D after the synthetic-record audit (CUSTOMER_GATE, enforced on every build): 10 placeholder customers with segment and home country only. Live bytes, so the names keep Chord's 'CCG Demo Customer' labels.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:harmony-operating-model",
+   "title": "Harmony proposed operating model (extract)",
+   "file": "enterprise/operating_model/harmony_operating_model.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/operating_model/harmony_operating_model.md",
+   "git_blob": null,
+   "sha256": "ee74e500b521b8c0267c1d7972a3416384c1977673046f3d042b75111a09b124",
+   "bytes": 2589,
+   "snapshot_date": "2026-12-02",
+   "authority": "proposed_design",
+   "lifecycle": "proposed",
+   "knowledge_state": "proposed (design only; not implemented or evaluated)",
+   "products": [
+    "Organizational structure",
+    "Decision ownership",
+    "Operating procedures",
+    "Strategic objectives"
+   ],
+   "note": "Decision rights by function, review cadence, measurement and 90-day roadmap. Proposed design, not implemented. Removed: internal source line and the portfolio-page build section.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:proc:quote-review",
+   "title": "Quote review guideline",
+   "file": "enterprise/procedures/quote_review_guideline.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/procedures/quote_review_guideline.md",
+   "git_blob": null,
+   "sha256": "e5c5d0d4e8c18d22107df4c984e56f0bff42c31ea90a0235a6b8bed5795161e5",
+   "bytes": 520,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_guideline",
+   "lifecycle": "guideline",
+   "knowledge_state": "guideline (applies the implemented commercial-policy thresholds; changes nothing in them)",
+   "products": [
+    "Operating procedures",
+    "Decision ownership"
+   ],
+   "note": "Who reviews discounted quotes (thresholds equal the commercial policy: Finance below 25%, executive below 15%); what AI assistants may do. Demo wording replaced.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:proc:capacity-reconfirmation",
+   "title": "Partner capacity reconfirmation instruction (version 2)",
+   "file": "enterprise/procedures/partner_capacity_instruction.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/procedures/partner_capacity_instruction.md",
+   "git_blob": null,
+   "sha256": "023a9a9aa699e08a48d0ae0b72eae1455813897566472b297500c589e2de9197",
+   "bytes": 666,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_simulated_change",
+   "lifecycle": "simulated change",
+   "knowledge_state": "simulated change (version 2; owning role is proposed, not in place)",
+   "products": [
+    "Operating procedures",
+    "Decision ownership"
+   ],
+   "note": "Current version (14-day interval). The 30-day baseline version is excluded so the corpus has one consistent rule. Demo wording replaced; the simulated-change and proposed-owner status is stated in the text.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:proc:partner-onboarding-faq",
+   "title": "Partner onboarding FAQ",
+   "file": "enterprise/procedures/partner_onboarding_faq.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/procedures/partner_onboarding_faq.md",
+   "git_blob": null,
+   "sha256": "9825c9da40de0cd8ada9ad3f186c05f9ac213551750c7c01b8428ac81d09fcc5",
+   "bytes": 430,
+   "snapshot_date": "2026-12-02",
+   "authority": "public_simulated_change",
+   "lifecycle": "simulated change",
+   "knowledge_state": "simulated change (version 2; owning role is proposed, not in place)",
+   "products": [
+    "Operating procedures",
+    "Partner information"
+   ],
+   "note": "Current version (14 days), consistent with the instruction. Demo wording replaced.",
+   "publication_flags": []
+  },
+  {
+   "doc_id": "ccg:proc:partner-operations-proposal",
+   "title": "Partner operations operating model — proposal",
+   "file": "enterprise/procedures/operating_model_proposal.md",
+   "source_branch": "ccg-public-corpus/0.2",
+   "source_commit": "f74adda41ed538d7",
+   "source_path": "enterprise/procedures/operating_model_proposal.md",
+   "git_blob": null,
+   "sha256": "c2f9cd15f5bf75400fd879909678fefe380a75d83b419a7b554f27daa0d21b2a",
+   "bytes": 455,
+   "snapshot_date": "2026-12-02",
+   "authority": "proposed_design",
+   "lifecycle": "proposed",
+   "knowledge_state": "proposed (design only; not implemented or evaluated)",
+   "products": [
+    "Operating procedures"
+   ],
+   "note": "Proposed workflow; no measured results. Demo wording replaced; 'proposed' status kept in the text.",
+   "publication_flags": []
+  }
+ ]
+}

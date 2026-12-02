@@ -1,0 +1,2 @@
+# Corpus files are hashed byte-for-byte (live Chord data uses CRLF); never convert line endings.
+* -text

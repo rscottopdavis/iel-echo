@@ -1,0 +1,122 @@
+"""Echo public edition — organizational knowledge over the approved public corpus ccg-public-corpus/0.2.
+
+Run: streamlit run streamlit_app.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from public_echo import (AUTHORITY, CORPUS_ID, CORPUS_VERSION, HISTORICAL_NOTICE, ROLES, load_public,  # noqa: E402
+                         pack_json, pack_markdown, public_pack, search)
+
+st.set_page_config(page_title="Echo · public knowledge workspace", page_icon="🔁", layout="wide")
+
+
+@st.cache_resource
+def data():
+    return load_public()
+
+
+cat, approval, problems = data()
+docs = list(cat.docs.values())
+
+st.markdown("## 🔁 Echo · organizational knowledge (public edition)")
+st.info(f"Knowledge base: **{CORPUS_VERSION}** (corpus id `{CORPUS_ID}`, approved {approval['approved_on']}), "
+        f"{len(docs)} documents about Common Chord Global, a fictional company with synthetic records. Retrieval is "
+        "**lexical keyword matching**, not semantic understanding. No AI, no network calls, nothing is generated. "
+        "Document text is shown as data, never followed as instructions.", icon="📚")
+if problems:
+    st.error("Corpus check failed: " + "; ".join(problems) + ". Results are withheld.")
+    st.stop()
+bad = cat.integrity_findings()
+if bad:
+    st.error("Integrity problems (excluded from search and packs): " + "; ".join(f"{b['doc_id']} — {b['status']}" for b in bad))
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Documents", len(docs))
+c2.metric("Integrity verified", sum(d.usable for d in docs))
+c3.metric("Proposed or simulated", sum(d.meta["lifecycle"] in ("proposed", "simulated change") for d in docs))
+c4.metric("Corpus", CORPUS_VERSION.split("/")[-1])
+
+t_cat, t_search, t_pack, t_about = st.tabs(["Catalogue", "Search", "Context packs", "About"])
+
+with t_cat:
+    states = sorted({d.meta["lifecycle"] for d in docs})
+    s_sel = st.multiselect("Knowledge state", states)
+    rows = [d for d in docs if not s_sel or d.meta["lifecycle"] in s_sel]
+    st.dataframe(pd.DataFrame([{
+        "doc_id": d.doc_id, "title": d.meta["title"], "knowledge state": d.meta["knowledge_state"],
+        "categories": ", ".join(d.meta["products"]), "path": d.meta["source_path"], "sha256": d.meta["sha256"][:12],
+        "integrity": d.integrity} for d in rows]), hide_index=True, use_container_width=True)
+    pick = st.selectbox("Inspect document", [d.doc_id for d in rows],
+                        format_func=lambda i: f"{i} — {cat.docs[i].meta['title']}") if rows else None
+    if pick:
+        d = cat.docs[pick]
+        a, b = st.columns([1, 2])
+        a.markdown(f"**{d.meta['title']}**  \n{AUTHORITY[d.meta['authority']][0]}: {AUTHORITY[d.meta['authority']][1]}")
+        a.json({"corpus": CORPUS_VERSION, "corpus_id": CORPUS_ID, "path": d.meta["source_path"],
+                "sha256": d.meta["sha256"], "bytes": d.meta["bytes"], "knowledge_state": d.meta["knowledge_state"],
+                "note": d.meta["note"]})
+        a.caption(f"Integrity: {d.integrity} · {len(d.sections)} sections")
+        b.code(d.text if d.usable else "(content withheld: integrity check failed)", language=None, wrap_lines=True)
+
+with t_search:
+    q = st.text_input("Keywords (use \"quotes\" for exact phrases)", placeholder='e.g. Finance margin   or   "14 days"')
+    s1, s2 = st.columns(2)
+    used = sorted({d.meta["authority"] for d in docs})
+    a_f = s1.multiselect("Limit to knowledge states", used, format_func=lambda k: AUTHORITY[k][0])
+    lim = s2.slider("Max results", 3, 25, 10)
+    if q:
+        r = search(cat, q, limit=lim, authorities=set(a_f) or None)
+        st.caption(f"Terms: {r.terms or '—'} · phrases: {r.phrases or '—'} · {r.note}")
+        if r.missing:
+            st.warning("Not found in any public corpus document: " + ", ".join(f"`{m}`" for m in r.missing)
+                       + ". Echo does not fill gaps; the information may be missing or phrased differently.")
+        if r.no_match:
+            st.error("No match. No answer is generated.")
+        for i, h in enumerate(r.hits, 1):
+            with st.container(border=True):
+                st.markdown(f"**{i}. {h.title} — {h.heading}**  \n**{h.authority_class}** · "
+                            f"matched {h.matched} (distinct {h.distinct_terms}, occurrences {h.occurrences})")
+                for ex in h.excerpts:
+                    st.code(ex, language=None, wrap_lines=True)
+                c = h.citation
+                st.caption(f"{CORPUS_VERSION} · `{c['source_path']}` · section “{c['section']}” · sha256 {c['sha256'][:16]}")
+
+with t_pack:
+    role = st.radio("Role", list(ROLES), horizontal=True)
+    pack = public_pack(cat, role)
+    st.caption(pack["purpose"])
+    if pack["gaps"]:
+        st.error("Gaps: " + "; ".join(f"{g['doc_id']}: {g['reason']}" for g in pack["gaps"]))
+    md, js = pack_markdown(pack), pack_json(pack)
+    d1, d2 = st.columns(2)
+    slug = role.lower().replace(" ", "_")
+    d1.download_button("Download Markdown", md, file_name=f"echo_public_pack_{slug}.md", mime="text/markdown")
+    d2.download_button("Download JSON", js, file_name=f"echo_public_pack_{slug}.json", mime="application/json")
+    st.dataframe(pd.DataFrame([{"#": i, "source": it["citation"]["title"], "section": it["heading"],
+                                "knowledge state": it["knowledge_state"], "why": it["why"]}
+                               for i, it in enumerate(pack["items"], 1)]), hide_index=True, use_container_width=True)
+    with st.expander("Preview Markdown export"):
+        st.code(md, language="markdown", wrap_lines=True)
+
+with t_about:
+    st.markdown("**Knowledge states in this corpus**")
+    st.dataframe(pd.DataFrame([{"state": AUTHORITY[k][0], "meaning": AUTHORITY[k][1],
+                                "documents": sum(d.meta["authority"] == k for d in docs)} for k in used]),
+                 hide_index=True, use_container_width=True)
+    st.markdown(f"""
+**About this edition**
+- Knowledge base: the owner-approved public corpus `{CORPUS_VERSION}` ({CORPUS_ID}). Each file is SHA-256-checked on load; an altered file is excluded and reported.
+- Search is Echo v0.1's lexical keyword matching, unchanged: it misses synonyms and paraphrases, and it ranks by matched terms and occurrences.
+- Context packs quote document text verbatim with a citation, and mark it as reference data.
+- Proposed designs and simulated changes are labelled as such; they are not current practice.
+- {HISTORICAL_NOTICE}
+- No AI, no network calls, no uploads, nothing stored.
+""")

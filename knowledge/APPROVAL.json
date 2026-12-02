@@ -1,0 +1,22 @@
+{
+ "schema": "ccg.public_corpus_approval/0.1",
+ "version": "ccg-public-corpus/0.2",
+ "approved_from": "ccg-public-corpus/0.2-candidate",
+ "corpus_id": "sha256:f74adda41ed538d7",
+ "documents": 12,
+ "approved_on": "2026-12-02",
+ "approved_by": "business owner (Phase 1 review, after ChatGPT review)",
+ "candidate_manifest_sha256": "a3a7a40a970d877696e3024db373e30c1ab1f5b3c3d5540e44f829cc8271cc65",
+ "owner_decisions": [
+  "Approve the 12-document ccg-public-corpus/0.2-candidate as ccg-public-corpus/0.2.",
+  "Retain the 'CCG Demo' labels in the customer and partner datasets.",
+  "Retain the handbook's MVP terminology for this release.",
+  "Retain references to Chord, Echo and Soundcheck as enterprise tools.",
+  "Approve the synthetic customer inventory.",
+  "Approve the documented content exclusions.",
+  "Preserve exact live Chord policy and data bytes.",
+  "Preserve every private source document and frozen evaluation asset.",
+  "Version the approved public corpus separately; do not overwrite any historical corpus."
+ ],
+ "label_rule": "Results on this corpus are public-corpus results; never present them as the historical private-corpus evaluation results."
+}

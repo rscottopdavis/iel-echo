@@ -35,6 +35,27 @@ st.info(f"Knowledge base: **{CORPUS_VERSION}** (corpus id `{CORPUS_ID}`, approve
 if problems:
     st.error("Corpus check failed: " + "; ".join(problems) + ". Results are withheld.")
     st.stop()
+# UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; search and packs are unchanged.
+with st.container(border=True):
+    st.markdown("**What this helps you do:** find what the fictional company's documents actually say about a topic, "
+                "see whether each passage is current reference, a proposal or a simulated change, and collect the right "
+                "passages for a role.\n\n"
+                "**How to use it**\n"
+                "1. Open the **Search** tab and type words into **Keywords**; use \"quotes\" for an exact phrase. Press "
+                "Enter: results appear at once.\n"
+                "2. Read each result's excerpt, its knowledge state (for example *Simulated change*) and the citation line, "
+                "then *What your results mean* below the results.\n"
+                "3. Narrow with **Limit to knowledge states** or **Max results**.\n"
+                "4. Browse every document in **Catalogue**, or pick a **Role** in **Context packs** to download a cited "
+                "Markdown or JSON pack.")
+    with st.expander("Try this example · what Echo cannot tell you"):
+        st.markdown("**Try this example (tested):** in **Search**, type `\"14 days\"` (with the quotes). Expected: 3 "
+                    "sections, all marked *Simulated change*, from the partner capacity reconfirmation instruction and the "
+                    "partner onboarding FAQ. Then type `helicopter budget`: *No match*, and nothing is generated. To start "
+                    "again, clear the **Keywords** box.\n\n"
+                    "**What Echo cannot tell you:** whether a passage is true, current or complete. It matches words, not "
+                    "meaning, so it misses synonyms and paraphrases, and it never writes an answer. The documents describe "
+                    "a fictional company; proposals and simulated changes are not current practice.")
 bad = cat.integrity_findings()
 if bad:
     st.error("Integrity problems (excluded from search and packs): " + "; ".join(f"{b['doc_id']} — {b['status']}" for b in bad))
@@ -88,6 +109,23 @@ with t_search:
                     st.code(ex, language=None, wrap_lines=True)
                 c = h.citation
                 st.caption(f"{CORPUS_VERSION} · `{c['source_path']}` · section “{c['section']}” · sha256 {c['sha256'][:16]}")
+        # UX-048-050: plain-language reading of this search (values from the existing result only).
+        with st.container(border=True):
+            st.markdown("**What your results mean**")
+            if r.no_match:
+                st.markdown("No public document contains these words, so Echo shows nothing and **generates nothing**. "
+                            "The information may be missing, or phrased differently. **Next:** try other words, or accept "
+                            "that the documents are silent on this.")
+            else:
+                from collections import Counter
+                states = ", ".join(f"{n} × *{k}*" for k, n in Counter(h.authority_class for h in r.hits).most_common())
+                st.markdown(f"Echo found **{len(r.hits)} matching section(s)**, ranked by how many of your words they "
+                            f"contain, not by how relevant or true they are. Knowledge states: {states}. "
+                            + ("Proposals and simulated changes are not current practice. "
+                               if any(h.authority_class.startswith(("Proposed", "Simulated")) for h in r.hits) else "")
+                            + (f"Words not found anywhere: {', '.join(f'`{m}`' for m in r.missing)}. " if r.missing else "")
+                            + "**Nothing is answered for you.** **Next:** read the excerpts and citations, and decide "
+                            "whether they answer your question.")
 
 with t_pack:
     role = st.radio("Role", list(ROLES), horizontal=True)

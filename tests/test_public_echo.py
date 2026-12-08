@@ -169,9 +169,10 @@ def test_app_renders_search_and_packs():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=60).run()
     assert not at.exception
+    at.radio[0].set_value("Research workspace").run()  # the research workspace keeps search and packs
     assert any(pe.CORPUS_VERSION in i.value for i in at.info)
     at.text_input[0].set_value("Finance margin").run()
     assert not at.exception and not at.error
     for role in ["Sales", "Finance", "Operations", "Leadership"]:
-        at.radio[0].set_value(role).run()
+        at.radio[1].set_value(role).run()
         assert not at.exception and not at.error

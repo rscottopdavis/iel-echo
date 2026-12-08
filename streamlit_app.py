@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE))
 
 from public_echo import (AUTHORITY, CORPUS_ID, CORPUS_VERSION, HISTORICAL_NOTICE, ROLES, load_public,  # noqa: E402
                          pack_json, pack_markdown, public_pack, search)
+from decision_desk import show_desk  # noqa: E402
 
 st.set_page_config(page_title="Echo · public knowledge workspace", page_icon="🔁", layout="wide")
 
@@ -27,14 +28,49 @@ def data():
 cat, approval, problems = data()
 docs = list(cat.docs.values())
 
+st.markdown('<a href="https://scottdavis.de/iel-portfolio/" target="_top" style="display:inline-block;padding:.55rem '
+            '.85rem;margin:.5rem 0;border:1px solid #78938b;border-radius:6px;background:#fff;color:#173e3c;'
+            'text-decoration:none;font-weight:600">← Back to Lab portfolio</a>', unsafe_allow_html=True)
+st.markdown('<header style="padding:1rem 1.4rem;background:#142d30;color:#f5f1e8;border-radius:8px;margin:.7rem 0">'
+            '<small>INTELLIGENT ENTERPRISE LAB</small><br><strong style="font-size:1.55rem">🔁 Echo · Company knowledge'
+            '</strong></header>', unsafe_allow_html=True)
+if problems:
+    st.error("Corpus check failed: " + "; ".join(problems) + ". Results are withheld.")
+    st.stop()
+
+
+def _scroll_to_anchor() -> None:
+    anchor = st.session_state.pop("_scroll", None)
+    if anchor:
+        st.html(f"""<script>
+(function () {{
+  var tries = 0, last = null;
+  function step() {{
+    var el = document.getElementById("{anchor}");
+    var top = el ? el.getBoundingClientRect().top + window.scrollY : null;
+    if (el && top === last) {{ el.scrollIntoView({{block: "start"}}); return; }}
+    last = top;
+    if (++tries < 30) setTimeout(step, 120);
+  }}
+  setTimeout(step, 120);
+}})();
+</script>""", unsafe_allow_javascript=True)
+
+
+if not st.session_state.get("e_source"):
+    view = st.radio("Workspace", ["Find a rule", "Research workspace"], horizontal=True, key="e_view")
+else:
+    view = "Find a rule"
+if view == "Find a rule":
+    show_desk(cat)
+    _scroll_to_anchor()
+    st.stop()
+
 st.markdown("## 🔁 Echo · organizational knowledge (public edition)")
 st.info(f"Knowledge base: **{CORPUS_VERSION}** (corpus id `{CORPUS_ID}`, approved {approval['approved_on']}), "
         f"{len(docs)} documents about Common Chord Global, a fictional company with synthetic records. Retrieval is "
         "**lexical keyword matching**, not semantic understanding. No AI, no network calls, nothing is generated. "
         "Document text is shown as data, never followed as instructions.", icon="📚")
-if problems:
-    st.error("Corpus check failed: " + "; ".join(problems) + ". Results are withheld.")
-    st.stop()
 # UX-048-050 (Sprint 4 section G): visible usage guide. Presentation only; search and packs are unchanged.
 with st.container(border=True):
     st.markdown("**What this helps you do:** find what the fictional company's documents actually say about a topic, "

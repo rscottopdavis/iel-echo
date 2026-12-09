@@ -164,6 +164,14 @@ def guide(cat, idx: int) -> None:
 def show_source(cat) -> None:
     doc = cat.docs[st.session_state["e_source"]]
     st.button("← Back to my question", on_click=_back, key="e_back")
+    choice = st.session_state.get("e_choice")
+    if choice == SEARCH:
+        question = st.session_state.get("e_query", "")
+    else:
+        question = QUESTIONS[LABELS.index(choice)] if choice in LABELS else ""
+    if question:
+        st.caption("Your question")
+        st.text(question)
     if doc.doc_id == POLICY and doc.usable:
         readable_policy(doc)
         return

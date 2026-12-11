@@ -116,6 +116,11 @@ def guide(cat, idx: int) -> None:
     if idx == 0:
         ss = st.session_state
         ss.setdefault("e_margin", 19.09)
+        st.caption("Try a sample quote, or enter your own margin. These are fictional examples.")
+        cols = st.columns(3)
+        for col, label, value in zip(cols, ("10% · high exception", "20% · discounted", "32% · target example"),
+                                     (10.0, 20.0, 32.0)):
+            col.button(label, key=f"e-preset-{value}", on_click=ss.update, args=({"e_margin": value},))
         margin = st.number_input("Gross margin on this quote (%)", step=0.01, format="%.2f", key="e_margin")
         try:
             exact = Decimal(str(margin)).quantize(Decimal("0.01"))
@@ -196,7 +201,9 @@ def show_desk(cat) -> None:
     st.write("You're covering a sales account. A colleague needs an answer they can act on. Look up the rule, see why "
              "it applies, and take its source back to your team.")
     ss.setdefault("e_choice", LABELS[0])
-    choice = st.selectbox("Start with a decision", LABELS + [SEARCH], key="e_choice")
+    st.markdown("**1. Choose a business question · 2. Explore the rule · 3. Inspect the source**")
+    choice = st.radio("Choose your business question", LABELS + [SEARCH], key="e_choice",
+                      format_func=lambda label: QUESTIONS[LABELS.index(label)] if label in LABELS else label)
     if choice in LABELS:
         idx = LABELS.index(choice)
         st.write(QUESTIONS[idx])

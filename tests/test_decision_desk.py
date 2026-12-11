@@ -62,17 +62,40 @@ def test_source_inspection_is_reversible_with_question_and_margin_restored():
     [b for b in at.button if b.label == "Read the policy in plain English"][0].click().run()
     assert [h.value for h in at.header] == ["Who reviews a quote, and which partners can we use?"]
     [b for b in at.button if b.label == "\u2190 Back to my question"][0].click().run()
-    assert at.selectbox[0].value == "Quote review" and at.number_input[0].value == 24.99
-    at.selectbox[0].set_value(dd.SEARCH).run()
+    assert at.radio(key="e_choice").value == "Quote review" and at.number_input[0].value == 24.99
+    at.radio(key="e_choice").set_value(dd.SEARCH).run()
     at.text_input[0].set_value("partner onboarding capacity").run()
     [b for b in at.button if b.label == "Inspect source"][0].click().run()
     [b for b in at.button if b.label == "\u2190 Back to my question"][0].click().run()
-    assert at.selectbox[0].value == dd.SEARCH and at.text_input[0].value == "partner onboarding capacity"
+    assert at.radio(key="e_choice").value == dd.SEARCH and at.text_input[0].value == "partner onboarding capacity"
+
+
+def test_source_inspection_returns_to_originating_search_match():
+    at = _app()
+    at.radio(key="e_choice").set_value(dd.SEARCH).run()
+    question = "Who reviews a quote with a low margin?"
+    at.text_input(key="e_query").set_value(question).run()
+    at.number_input(key="e_margin").set_value(24.99).run()
+    hit = at.button(key="hit_1")
+    hit.click().run()
+    assert not at.exception
+    assert question in [entry.value for entry in at.text]
+    assert any("Quote margin: 24.99%" == entry.value for entry in at.caption)
+    assert any(entry.value.startswith("Section you opened:") for entry in at.caption)
+    assert "e-source-back" in at.get("html")[0].proto.body
+
+    at.button(key="e_back").click().run()
+    assert not at.exception
+    assert at.text_input(key="e_query").value == question
+    assert at.number_input(key="e_margin").value == 24.99
+    assert at.button(key="hit_1")
+    assert "e-source-hit_1" in at.get("html")[0].proto.body
+    assert next(item for item in at.expander if item.label.startswith("Search matches")).proto.expanded
 
 
 def test_free_search_no_match_and_unestablished_rule():
     at = _app()
-    at.selectbox[0].set_value(dd.SEARCH).run()
+    at.radio(key="e_choice").set_value(dd.SEARCH).run()
     at.text_input[0].set_value("helicopter budget").run()
     assert any("No matching passage" in i.value for i in at.info)
     at.text_input[0].set_value("partner onboarding capacity").run()
@@ -108,3 +131,12 @@ def test_no_model_or_network_client_in_the_desk():
     text = (PKG / "decision_desk.py").read_text(encoding="utf-8")
     for banned in ("import requests", "urllib", "openai", "anthropic", "ollama", "socket"):
         assert banned not in text
+
+
+def test_margin_presets_use_existing_rule():
+    at = _app()
+    for value, who in [(10.0, "Executive"), (20.0, "Finance"), (32.0, "Sales")]:
+        at.button(key=f"e-preset-{value}").click().run()
+        assert not at.exception
+        assert at.number_input(key="e_margin").value == value
+        assert any(h.value == f"{who} reviews this quote." for h in at.subheader)

@@ -19,6 +19,7 @@ from public_echo import (AUTHORITY, CORPUS_ID, CORPUS_VERSION, HISTORICAL_NOTICE
 from decision_desk import show_desk  # noqa: E402
 
 st.set_page_config(page_title="Echo · public knowledge workspace", page_icon="🔁", layout="wide")
+st.markdown('<style>[data-testid="stCaptionContainer"]{color:#5C6A6A;opacity:1}</style>', unsafe_allow_html=True)  # captions at 5:1 contrast (WCAG AA)
 
 
 @st.cache_resource

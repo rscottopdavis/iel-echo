@@ -4,6 +4,7 @@ Run: streamlit run streamlit_app.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -42,21 +43,33 @@ if problems:
 def _scroll_to_anchor() -> None:
     anchor = st.session_state.pop("_scroll", None)
     if anchor:
+        target = json.dumps(anchor)
         st.html(f"""<script>
 (function () {{
   var tries = 0, last = null;
   function step() {{
-    var el = document.getElementById("{anchor}");
-    var top = el ? el.getBoundingClientRect().top + window.scrollY : null;
-    if (el && top === last) {{ el.scrollIntoView({{block: "start"}}); return; }}
+    var key = {target};
+    var el = document.querySelector(".st-key-" + CSS.escape(key)) || document.getElementById(key);
+    var visible = el && el.getClientRects().length > 0;
+    var top = visible ? el.getBoundingClientRect().top : null;
+    if (visible && top === last) {{
+      el.scrollIntoView({{block: "center"}});
+      (el.querySelector("button") || el).focus({{preventScroll: true}});
+      return;
+    }}
     last = top;
-    if (++tries < 30) setTimeout(step, 120);
+    if (++tries < 30) {{ setTimeout(step, 120); return; }}
+    var fallback = document.getElementById("e-question");
+    if (fallback) {{ fallback.scrollIntoView(); fallback.focus({{preventScroll: true}}); }}
   }}
   setTimeout(step, 120);
 }})();
 </script>""", unsafe_allow_javascript=True)
 
 
+if "e_view" in st.session_state:
+    # Inspecting a source temporarily hides the workspace control.
+    st.session_state["e_view"] = st.session_state["e_view"]
 if not st.session_state.get("e_source"):
     view = st.radio("Workspace", ["Find a rule", "Research workspace"], horizontal=True, key="e_view")
 else:

@@ -51,17 +51,23 @@ def reviewer(margin: Decimal, policy: dict) -> str:
     return "Sales"
 
 
-def _inspect(doc_id: str) -> None:
+def _inspect(doc_id: str, origin: str, heading: str | None) -> None:
     st.session_state["e_source"] = doc_id
+    st.session_state["e_source_origin"] = origin
+    st.session_state["e_source_heading"] = heading
+    st.session_state["_scroll"] = "e-source-back"
 
 
 def _back() -> None:
     st.session_state.pop("e_source", None)
-    st.session_state["_scroll"] = "e-question"
+    st.session_state.pop("e_source_heading", None)
+    st.session_state["_scroll"] = st.session_state.pop("e_source_origin", "e-question")
 
 
-def source_button(doc_id: str, label: str, key: str) -> None:
-    st.button(label, key=key, on_click=_inspect, args=(doc_id,))
+def source_button(doc_id: str, label: str, key: str, *, heading: str | None = None) -> None:
+    origin = f"e-source-{key}"
+    with st.container(key=origin):
+        st.button(label, key=key, on_click=_inspect, args=(doc_id, origin, heading))
 
 
 def kind(doc) -> str:
@@ -154,7 +160,7 @@ def guide(cat, idx: int) -> None:
         source_button(POLICY, "Read the policy in plain English", "inspect_policy")
         if support and guideline is not None and guideline.usable:
             st.write(f"{kind(guideline)}: the quote review guideline, section “{support}”.")
-            source_button(GUIDELINE, "Read the quote review guideline", "inspect_guideline")
+            source_button(GUIDELINE, "Read the quote review guideline", "inspect_guideline", heading=support)
     st.caption("Test evidence is not part of this public document set. Recorded test results for these rules are in "
                "Soundcheck.")
     with st.expander("Technical details: exact policy fields"):
@@ -167,16 +173,22 @@ def guide(cat, idx: int) -> None:
 
 
 def show_source(cat) -> None:
-    doc = cat.docs[st.session_state["e_source"]]
-    st.button("← Back to my question", on_click=_back, key="e_back")
-    choice = st.session_state.get("e_choice")
+    ss = st.session_state
+    doc = cat.docs[ss["e_source"]]
+    with st.container(key="e-source-back"):
+        st.button("← Back to my question", on_click=_back, key="e_back")
+    choice = ss.get("e_choice")
     if choice == SEARCH:
-        question = st.session_state.get("e_query", "")
+        question = ss.get("e_query", "")
     else:
         question = QUESTIONS[LABELS.index(choice)] if choice in LABELS else ""
     if question:
         st.caption("Your question")
         st.text(question)
+        if topic_for(question) == 0 and ss.get("e_margin") is not None:
+            st.caption(f"Quote margin: {ss['e_margin']:.2f}%")
+    if heading := ss.get("e_source_heading"):
+        st.caption(f"Section you opened: {heading}")
     if doc.doc_id == POLICY and doc.usable:
         readable_policy(doc)
         return
@@ -196,10 +208,12 @@ def show_desk(cat) -> None:
     if ss.get("e_source"):
         show_source(cat)
         return
-    st.markdown('<div id="e-question"></div>', unsafe_allow_html=True)
+    st.markdown('<div id="e-question" tabindex="-1"></div>', unsafe_allow_html=True)
     st.title("Which company rule applies?")
     st.write("You're covering a sales account. A colleague needs an answer they can act on. Look up the rule, see why "
              "it applies, and take its source back to your team.")
+    st.caption("How to use Echo · Choose a decision or search by keyword. Open a source to check the evidence, "
+               "then go back to your question.")
     ss.setdefault("e_choice", LABELS[0])
     st.markdown("**1. Choose a business question · 2. Explore the rule · 3. Inspect the source**")
     choice = st.radio("Choose your business question", LABELS + [SEARCH], key="e_choice",
@@ -223,10 +237,11 @@ def show_desk(cat) -> None:
                         "No matching passage in this document set. Try different wording or ask the policy owner. "
                         "Nothing is generated.")
             if hits:
-                with st.expander("Search matches in the original documents", expanded=idx is None):
+                returning_to_hit = ss.get("_scroll", "").startswith("e-source-hit_")
+                with st.expander("Search matches in the original documents", expanded=idx is None or returning_to_hit):
                     for i, h in enumerate(hits):
                         st.markdown(f"**{h.title}** · {kind(cat.docs[h.doc_id])}")
                         st.text(" ".join(h.excerpts))
-                        source_button(h.doc_id, "Inspect source", f"hit_{i}")
+                        source_button(h.doc_id, "Inspect source", f"hit_{i}", heading=h.heading)
     st.caption("Guided answers use fixed rules over checked source files. Free search matches words, not meaning. "
                "No model is called.")
